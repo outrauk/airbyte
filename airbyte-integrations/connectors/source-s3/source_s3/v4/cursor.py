@@ -16,6 +16,11 @@ logger = logging.Logger("source-S3")
 
 
 class Cursor(DefaultFileBasedCursor):
+    # Outra: the CDK default is 10,000 files. Once the history is full, files that fell out of it are re-read if they
+    # are inside the days_to_sync_if_history_is_full window, producing duplicates. 100K gives a wide buffer for bulk
+    # backfills. The history travels in the state message (~170 bytes/file), so keep this proportionate.
+    DEFAULT_MAX_HISTORY_SIZE = 100_000
+
     _DATE_FORMAT = "%Y-%m-%d"
     _LEGACY_DATE_TIME_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
     _V4_MIGRATION_BUFFER = timedelta(hours=1)

@@ -8,7 +8,7 @@ from typing import Any, Mapping, Optional
 
 from airbyte_cdk import ConfiguredAirbyteCatalog, TState
 from airbyte_cdk.sources.file_based.file_based_source import FileBasedSource
-from airbyte_cdk.sources.file_based.stream.cursor.default_file_based_cursor import DefaultFileBasedCursor
+from source_sftp_bulk.cursor import Cursor
 from source_sftp_bulk.spec import SourceSFTPBulkSpec
 from source_sftp_bulk.stream_reader import SourceSFTPBulkStreamReader
 
@@ -24,5 +24,5 @@ class SourceSFTPBulk(FileBasedSource):
             catalog=catalog,
             config=config,
             state=state,
-            cursor_cls=DefaultFileBasedCursor,
+            cursor_cls=Cursor,
         )
