@@ -87,10 +87,15 @@ jobs:
           check-latest: true
           update-environment: true
 
+      # Installed from PyPI via pipx instead of snok/install-poetry: that action downloads the installer script
+      # from install.python-poetry.org, which returns HTTP 403 to GitHub-hosted runners.
       - name: Install and configure Poetry
-        uses: snok/install-poetry@76e04a911780d5b312d89783f7b1cd627778900a # v1.4.1
-        with:
-          version: 1.8.5
+        run: |
+          pipx install --python "$(which python)" poetry==1.8.5
+          # same settings snok/install-poetry applied (virtualenvs in the cache dir, parallel installs)
+          poetry config virtualenvs.create true
+          poetry config virtualenvs.in-project false
+          poetry config installer.parallel true
 
       - name: Install the latest version of uv
         uses: astral-sh/setup-uv@cec208311dfd045dd5311c1add060b2062131d57 # v8.0.0
